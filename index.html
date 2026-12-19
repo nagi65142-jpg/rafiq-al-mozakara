@@ -10,6 +10,33 @@
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
 <link rel="apple-touch-icon" href="./icons/icon-192.png">
 <title>رفيق المذاكرة</title>
+  /* زر تحميل نسخة الكمبيوتر */
+.download-section {
+  text-align: center;
+  margin: 20px auto;
+  padding: 0 15px;
+}
+
+.download-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 28px;
+  background: linear-gradient(135deg, #16a34a, #15803d);
+  color: white;
+  text-decoration: none;
+  font-size: 17px;
+  font-weight: bold;
+  border-radius: 14px;
+  box-shadow: 0 5px 15px rgba(22, 163, 74, 0.25);
+  transition: 0.2s;
+}
+
+.download-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(22, 163, 74, 0.35);
+}
 <style>
 :root{--bg:#0b121b;--panel:rgba(20,32,45,.82);--panel2:rgba(26,42,56,.75);--line:rgba(255,255,255,.09);--text:#f2f6f4;--muted:#a9b8bb;--green:#8ed9b0;--green2:#55bb8a;--gold:#e5c98c;--danger:#ef9d9d;--shadow:0 18px 55px rgba(0,0,0,.28)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:var(--text);font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(ellipse at 15% 5%,rgba(53,119,112,.27),transparent 32%),radial-gradient(ellipse at 90% 20%,rgba(67,93,130,.25),transparent 34%),linear-gradient(145deg,#0a1119,#101d28 58%,#0b151d);background-attachment:fixed}
@@ -36,7 +63,12 @@ button,input,textarea{font:inherit}button{cursor:pointer}.app{width:min(1100px,c
     <div class="date-line" id="fullDate">...</div>
     <div class="quote">«اللهم لا سهل إلا ما جعلته سهلاً، وأنت تجعل الحَزْنَ إذا شئت سهلاً» <span>— دعاء</span></div>
   </section>
-
+<div class="download-section">
+  <a class="download-btn"
+     href="https://github.com/nagi65142-jpg/rafiq-al-mozakara/releases/download/v1.0.0/Setup.1.0.0.exe">
+    💻 تحميل رفيق المذاكرة للكمبيوتر
+  </a>
+</div>
   <nav class="nav" aria-label="أقسام البرنامج">
     <button class="active" data-tab="home">⌂ الرئيسية</button>
     <button data-tab="study">✎ أذكار المذاكرة</button>
