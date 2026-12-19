@@ -1,0 +1,55 @@
+{
+  "name": "rafiq-al-mozakara-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "رفيق المذاكرة - تطبيق ويندوز مستقل يعمل دون إنترنت",
+  "main": "main.cjs",
+  "scripts": {
+    "dist": "electron-builder --win"
+  },
+  "devDependencies": {
+    "electron": "latest",
+    "electron-builder": "latest"
+  },
+  "build": {
+    "appId": "com.nagi.rafiqalmozakara",
+    "productName": "رفيق المذاكرة",
+    "artifactName": "RafiqAlMozakara-${version}-${arch}-${target}.${ext}",
+    "directories": {
+      "output": "dist"
+    },
+    "asar": true,
+    "files": [
+      "index.html",
+      "main.cjs",
+      "icons/**/*",
+      "package.json"
+    ],
+    "win": {
+      "icon": "icons/rafiq.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "رفيق المذاكرة",
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}
