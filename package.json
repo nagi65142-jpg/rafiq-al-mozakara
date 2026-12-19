@@ -14,7 +14,7 @@
   "build": {
     "appId": "com.nagi.rafiqalmozakara",
     "productName": "رفيق المذاكرة",
-    "artifactName": "RafiqAlMozakara-${version}-${arch}-${target}.${ext}",
+
     "directories": {
       "output": "dist"
     },
