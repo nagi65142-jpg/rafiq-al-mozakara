@@ -1,9 +1,12 @@
+
 'use strict';
 
 const { app, BrowserWindow } = require('electron');
 const path = require('node:path');
 
 let mainWindow;
+
+const appIcon = path.join(__dirname, 'icons', 'rafiq.ico');
 
 function createWindow() {
   mainWindow = new BrowserWindow({
@@ -15,7 +18,7 @@ function createWindow() {
     autoHideMenuBar: true,
     backgroundColor: '#0b121b',
     title: 'رفيق المذاكرة',
-    icon: path.join(__dirname, 'icons', 'rafiq.ico'),
+    icon: appIcon,
     webPreferences: {
       contextIsolation: true,
       nodeIntegration: false,
@@ -24,11 +27,15 @@ function createWindow() {
     }
   });
 
+  if (process.platform === 'win32') {
+    mainWindow.setIcon(appIcon);
+  }
+
   mainWindow.removeMenu();
+
   mainWindow.once('ready-to-show', () => mainWindow.show());
 
   mainWindow.webContents.on('did-finish-load', () => {
-    // In the desktop build, all app files are bundled locally; no service worker is needed.
     mainWindow.webContents.executeJavaScript(`(() => {
       const status = document.getElementById('offlineStatus');
       if (status) status.textContent = '✓ نسخة الكمبيوتر تعمل محليًا دون إنترنت، وبياناتك محفوظة على هذا الجهاز';
@@ -37,7 +44,10 @@ function createWindow() {
     })();`).catch(() => {});
   });
 
-  mainWindow.on('closed', () => { mainWindow = null; });
+  mainWindow.on('closed', () => {
+    mainWindow = null;
+  });
+
   mainWindow.loadFile(path.join(__dirname, 'index.html'));
 }
 
